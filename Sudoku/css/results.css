@@ -1,0 +1,208 @@
+/* ===== RESULTS SCREEN ===== */
+
+.page-results {
+  gap: 18px;
+  justify-content: flex-start;
+  padding: 20px 16px 40px;
+  max-width: 460px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.results-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+/* ── Hero card ── */
+.result-hero {
+  width: 100%;
+  border-radius: var(--radius-xl);
+  padding: 28px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.result-hero.win {
+  background: linear-gradient(140deg, #4F6EF7 0%, #7B95FF 100%);
+  color: #fff;
+  box-shadow: 0 12px 40px rgba(79,110,247,0.32);
+}
+
+.result-hero.fail {
+  background: linear-gradient(140deg, #EF476F 0%, #FF8FAA 100%);
+  color: #fff;
+  box-shadow: 0 12px 40px rgba(239,71,111,0.28);
+}
+
+.result-emoji {
+  font-size: 3.5rem;
+  line-height: 1;
+  animation: pulse 0.6s ease;
+}
+
+.result-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: -0.4px;
+}
+
+.result-subtitle {
+  opacity: 0.88;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.result-score {
+  margin-top: 6px;
+  background: rgba(255,255,255,0.22);
+  backdrop-filter: blur(4px);
+  border-radius: var(--radius-lg);
+  padding: 14px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+.score-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.score-value {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.score-record {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(255,209,102,0.35);
+  border-radius: 999px;
+  padding: 3px 12px;
+  margin-top: 6px;
+}
+
+/* ── Stats grid ── */
+.stats-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.stat-box {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: 14px 8px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-val {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.stat-key {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* ── Actions ── */
+.result-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+.result-actions .btn { flex: 1; }
+
+/* ── History section ── */
+.history-section { width: 100%; }
+.history-section .section-label { margin-bottom: 12px; }
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.empty-msg {
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  padding: 24px 0;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+}
+
+.history-item {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+  animation: fadeInUp 0.35s ease both;
+  border-left: 4px solid transparent;
+}
+
+.history-item:first-child { border-left-color: #FFD166; }
+.history-item:nth-child(2){ border-left-color: #C0C8D8; }
+.history-item:nth-child(3){ border-left-color: #CD8B5A; }
+
+.history-rank {
+  font-size: 1.3rem;
+  min-width: 28px;
+  text-align: center;
+}
+
+.history-info { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+
+.history-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.history-score {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.history-meta  { font-size: 0.72rem; color: var(--color-text-soft); }
+.history-date  { font-size: 0.68rem; color: var(--color-muted); text-align: right; }
+.history-failed .history-score { color: var(--color-error); }

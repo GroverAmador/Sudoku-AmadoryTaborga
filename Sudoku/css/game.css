@@ -1,0 +1,304 @@
+/* ===== GAME SCREEN ===== */
+
+.page-game {
+  gap: 14px;
+  padding-top: 16px;
+  padding-bottom: 24px;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+/* ── Header ── */
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 400px;
+  gap: 8px;
+}
+
+.game-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.stat-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--color-surface);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-chip svg { opacity: 0.6; flex-shrink: 0; }
+.chip-error { color: var(--color-error); }
+.chip-error svg { opacity: 1; stroke: var(--color-error); }
+
+/* ── Pause overlay ── */
+.pause-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(30,42,58,0.6);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+
+.pause-card {
+  text-align: center;
+  max-width: 300px;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: scaleIn 0.2s ease;
+}
+
+.pause-icon { font-size: 2.5rem; }
+.pause-card h2 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; }
+.pause-card p  { color: var(--color-text-soft); font-size: 0.9rem; }
+.pause-card .btn { width: 100%; }
+
+/* ── Board container ── */
+.board-wrap {
+  position: relative;
+  width:  min(calc(100vw - 32px), 400px);
+  height: min(calc(100vw - 32px), 400px);
+}
+
+/*
+  SUDOKU BOARD — clean 9x9 grid
+  Box separators done via CSS nth-child borders on cells.
+  Zero separator-div elements needed.
+*/
+.sudoku-board {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows:    repeat(9, 1fr);
+  width:  100%;
+  height: 100%;
+  border: 3px solid var(--color-primary);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Base cell */
+.cell {
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 4vw, 1.35rem);
+  font-weight: 700;
+  color: var(--color-text);
+  cursor: pointer;
+  position: relative;
+  transition: background 0.12s, color 0.12s, transform 0.08s;
+  outline: none;
+  border-right:  1px solid #D4DAEE;
+  border-bottom: 1px solid #D4DAEE;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+/* Remove redundant outer edges */
+.cell:nth-child(9n)        { border-right: none; }
+.cell:nth-child(n+73)      { border-bottom: none; }
+
+/* Thick box-separator borders — RIGHT side after col 3 and col 6 */
+.cell:nth-child(9n+3),
+.cell:nth-child(9n+6) {
+  border-right: 3px solid var(--color-primary);
+}
+
+/* Thick box-separator borders — BOTTOM side after row 3 (cells 19-27) and row 6 (cells 46-54) */
+.cell:nth-child(n+19):nth-child(-n+27),
+.cell:nth-child(n+46):nth-child(-n+54) {
+  border-bottom: 3px solid var(--color-primary);
+}
+
+/* ── Cell states ── */
+.cell.fixed {
+  background: #EEF1FF;
+  color: var(--color-primary);
+  font-weight: 900;
+  cursor: default;
+}
+
+.cell:not(.fixed):hover { background: #E6ECFF; }
+
+.cell.highlight       { background: #F0F3FF; }
+.cell.highlight.fixed { background: #DDE3F8; }
+
+.cell.selected {
+  background: #C7D2FE !important;
+  color: #2B44C2;
+  transform: scale(1.05);
+  z-index: 5;
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.cell.cell-correct {
+  color: var(--color-success) !important;
+  animation: pulse 0.3s ease;
+}
+
+.cell.cell-error {
+  color: var(--color-error) !important;
+  background: rgba(239,71,111,0.08) !important;
+  animation: shake 0.35s ease;
+}
+
+.cell.cell-hint {
+  color: var(--color-secondary) !important;
+  animation: pulse 0.4s ease;
+}
+
+/* ── Notes grid inside cell ── */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows:    repeat(3, 1fr);
+  width: 100%;
+  height: 100%;
+  padding: 1px;
+}
+
+.note-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(0.35rem, 1.2vw, 0.5rem);
+  font-weight: 700;
+  color: var(--color-text-soft);
+  line-height: 1;
+}
+
+/* ── Number pad ── */
+.numpad {
+  width: 100%;
+  max-width: 400px;
+}
+
+.numpad-row {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+
+.num-btn {
+  flex: 1;
+  height: 50px;
+  max-width: 42px;
+  background: var(--color-surface);
+  border: 2px solid #E2E8F0;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.12s, border-color 0.12s, transform 0.08s;
+}
+
+.num-btn:hover  { background: #EEF1FF; border-color: var(--color-primary); }
+.num-btn:active { transform: scale(0.88); }
+
+.num-btn.complete {
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+/* ── Toolbar ── */
+.toolbar {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.tool-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 4px;
+  background: var(--color-surface);
+  border: 2px solid #E2E8F0;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--color-text-soft);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+  white-space: nowrap;
+}
+
+.tool-btn:hover {
+  color: var(--color-primary);
+  border-color: rgba(79,110,247,0.4);
+}
+
+.tool-btn svg { stroke: currentColor; }
+
+.tool-btn[aria-pressed="true"] {
+  background: rgba(79,110,247,0.1);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* ── Progress ── */
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background: rgba(79,110,247,0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  border-radius: 999px;
+  transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+  width: 0%;
+}
+
+.progress-label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-muted);
+  min-width: 44px;
+  text-align: right;
+}

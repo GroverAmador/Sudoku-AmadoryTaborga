@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudoku — Resultados</title>
+  <link rel="stylesheet" href="shared.css" />
+  <link rel="stylesheet" href="results.css" />
+</head>
+<body>
+  <div class="bg-blobs"><div class="blob3"></div></div>
+
+  <main class="page page-results">
+
+    <div class="results-topbar anim-fade-up">
+      <button class="btn btn-ghost btn-icon" onclick="Nav.go('home.html')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      </button>
+      <h1 class="page-title">Resultados</h1>
+      <div style="width:44px"></div>
+    </div>
+
+    <div class="result-hero anim-scale delay-1" id="resultHero"></div>
+
+    <div class="stats-grid anim-fade-up delay-2" id="statsGrid" style="display:none">
+      <div class="stat-box">
+        <span class="stat-val" id="statTime">—</span>
+        <span class="stat-key">Tiempo</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-val" id="statErrors">—</span>
+        <span class="stat-key">Errores</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-val" id="statHints">—</span>
+        <span class="stat-key">Pistas</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-val" id="statDiff">—</span>
+        <span class="stat-key">Nivel</span>
+      </div>
+    </div>
+
+    <div class="result-actions anim-fade-up delay-3" id="resultActions" style="display:none">
+      <button class="btn btn-primary" id="btnPlayAgain">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M8 5v14l11-7z"/></svg>
+        Jugar de nuevo
+      </button>
+      <button class="btn btn-secondary" onclick="Nav.go('home.html')">Inicio</button>
+    </div>
+
+    <section class="history-section anim-fade-up delay-4">
+      <p class="section-label">Historial</p>
+      <div class="history-list" id="historyList">
+        <p class="empty-msg">Aún no hay partidas guardadas.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="results.js"></script>
+</body>
+</html>

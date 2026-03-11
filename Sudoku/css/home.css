@@ -1,0 +1,161 @@
+/* ===== HOME SCREEN ===== */
+
+.page-home {
+  gap: 24px;
+  padding: 40px 20px;
+}
+
+/* ── Header ── */
+.home-header { text-align: center; }
+.home-tagline {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: var(--color-text-soft);
+  font-weight: 500;
+}
+
+/* ── Floating preview board ── */
+.home-preview {
+  animation: float 4s ease-in-out infinite;
+}
+
+.preview-board {
+  display: grid;
+  grid-template-columns: repeat(9, 32px);
+  grid-template-rows: repeat(9, 32px);
+  border: 3px solid var(--color-primary);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.preview-cell {
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-text);
+  border-right:  1px solid #D4DAEE;
+  border-bottom: 1px solid #D4DAEE;
+}
+.preview-cell:nth-child(9n)        { border-right: none; }
+.preview-cell:nth-child(n+73)      { border-bottom: none; }
+.preview-cell:nth-child(9n+3),
+.preview-cell:nth-child(9n+6)      { border-right: 3px solid var(--color-primary); }
+.preview-cell:nth-child(n+19):nth-child(-n+27),
+.preview-cell:nth-child(n+46):nth-child(-n+54) { border-bottom: 3px solid var(--color-primary); }
+
+.preview-cell.fixed   { background: #EEF1FF; color: var(--color-primary); font-weight: 900; }
+.preview-cell.user-in { background: #fff; color: var(--color-success); }
+
+/* ── Best score ── */
+.best-score {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255,209,102,0.2);
+  color: #946e00;
+  border: 1.5px solid rgba(255,209,102,0.5);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+.best-score svg { width: 15px; height: 15px; stroke: #c27a00; fill: none; }
+
+/* ── Difficulty cards ── */
+.difficulty-section {
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+.section-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 14px;
+}
+
+.diff-cards {
+  display: flex;
+  gap: 10px;
+}
+
+.diff-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 18px 10px;
+  background: var(--color-surface);
+  border: 2.5px solid transparent;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-display);
+  transition: all var(--transition);
+}
+
+.diff-card:hover {
+  border-color: rgba(79,110,247,0.35);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.diff-card.selected {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(79,110,247,0.12), var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.diff-icon  { font-size: 1.8rem; line-height: 1; }
+.diff-name  { font-size: 0.88rem; font-weight: 800; color: var(--color-text); }
+.diff-hint  { font-size: 0.7rem; font-weight: 600; color: var(--color-muted); }
+.diff-card.selected .diff-name { color: var(--color-primary); }
+
+/* Clue dots */
+.diff-dots {
+  display: flex;
+  gap: 3px;
+  margin-top: 2px;
+}
+.diff-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #D4DAEE;
+}
+.diff-card[data-diff="easy"] .diff-dot:nth-child(-n+1)   { background: var(--color-success); }
+.diff-card[data-diff="medium"] .diff-dot:nth-child(-n+2) { background: var(--color-accent); }
+.diff-card[data-diff="hard"] .diff-dot:nth-child(-n+3)   { background: var(--color-error); }
+
+/* ── Actions ── */
+.home-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 320px;
+}
+.home-actions .btn { width: 100%; justify-content: center; }
+
+/* ── Bottom nav ── */
+.home-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--color-surface);
+  border-radius: 999px;
+  padding: 6px 8px;
+  box-shadow: var(--shadow-sm);
+}
+.nav-dot { width: 4px; height: 4px; border-radius: 50%; background: #D4DAEE; }
